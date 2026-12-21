@@ -8,7 +8,13 @@
 
 name: Build OpenWrt
 
-on: 
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: '目标机型文件夹'
+        required: true
+        default: 'ramips_mt7621'
   repository_dispatch:
 
 env:
@@ -31,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: ["${{ github.event.client_payload.target }}"]
+        target: ["${{ github.event.inputs.target || github.event.client_payload.target }}"]
         
     steps:
     - name: Checkout
